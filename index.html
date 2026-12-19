@@ -1,1 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyEase | Flight Booking</title>
 
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f6fc;
+      color: #14233d;
+    }
+
+    header {
+      background: #123c86;
+      color: white;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #123c86, #18a6ca);
+      color: white;
+      text-align: center;
+      padding: 60px 20px 110px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: -65px auto 50px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 25px;
+      box-shadow: 0 12px 35px rgba(20, 60, 128, 0.15);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .trip-options {
+      display: flex;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    .trip-options label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 15px;
+      background: white;
+    }
+
+    .trip-options input {
+      width: auto;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid #5a9cff;
+    }
+
+    .actions {
+      margin-top: 25px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 13px 25px;
+      border: none;
+      border-radius: 9px;
+      background: #1769df;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0e4ba9;
+    }
+
+    .secondary {
+      background: #e8f0fc;
+      color: #174786;
+    }
+
+    .secondary:hover {
+      background: #d5e6ff;
+    }
+
+    .flight-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+      margin: 15px 0;
+      border: 1px solid #dce5f2;
+      border-radius: 12px;
+    }
+
+    .flight-card h3 {
+      margin: 0 0 10px;
+    }
+
+    .flight-card p {
+      margin: 5px 0;
+      color: #60728c;
+    }
+
+    .price {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0c6b70;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 15px;
+      background: #fff0ee;
+      color: #9b241b;
+    }
+
+    .success {
+      background: #e5f8ed;
+      color: #14633a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #62748d;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flight-card {
+        flex-wrap: wrap;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .flight-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      header {
+        padding: 20px;
+      }
+
+      header span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">✈ SkyEase</div>
+    <span>Fly Smart. Travel Happy.</span>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Where Would You Like to Fly?</h1>
+    <p>Discover flights and book your next journey easily.</p>
+  </section>
+
+  <main class="container">
+
+    <!-- FLIGHT SEARCH -->
+    <section class="card">
+      <h2>Search Flights</h2>
+
+      <div class="trip-options">
+        <label>
+          <input type="radio" name="trip" value="one" checked>
+          One Way
+        </label>
+
+        <label>
+          <input type="radio" name="trip" value="round">
+          Round Trip
+        </label>
+      </div>
+
+      <form id="searchForm">
+
+        <div class="grid">
+
+          <div class="field">
+            <label for="from">From</label>
+            <select id="from" required>
+              <option value="">Select Departure</option>
+              <option>Hyderabad</option>
+              <option>Delhi</option>
+              <option>Mumbai</option>
+              <option>Bengaluru</option>
+              <option>Chennai</option>
+              <option>Kolkata</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="to">To</label>
+            <select id="to" required>
+              <option value="">Select Destination</option>
+              <option>Hyderabad</option>
+              <option>Delhi</option>
+              <option>Mumbai</option>
+              <option>Bengaluru</option>
+              <option>Chennai</option>
+              <option>Kolkata</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="departure">Departure Date</label>
+            <input type="date" id="departure" required>
+          </div>
+
+          <div class="field hidden" id="returnBox">
+            <label for="returnDate">Return Date</label>
+            <input type="date" id="returnDate">
+          </div>
+
+          <div class="field">
+            <label for="passengers">Passengers</label>
+            <select id="passengers">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+              <option value="5">5 Passengers</option>
+              <option value="6">6 Passengers</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cabin">Travel Class</label>
+            <select id="cabin">
+              <option>Economy</option>
+              <option>Business</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button type="submit">Search Flights →</button>
+
+          <button type="button" class="secondary" onclick="swapCities()">
+            ⇄ Swap Cities
+          </button>
+        </div>
+
+      </form>
+
+      <div id="message"></div>
+    </section>
+
+    <!-- FLIGHT RESULTS -->
+    <section class="card hidden" id="results">
+      <h2>Available Flights</h2>
+      <p id="searchSummary"></p>
+      <div id="flightList"></div>
+    </section>
+
+    <!-- PASSENGER DETAILS -->
+    <section class="card hidden" id="booking">
+      <h2>Passenger Details</h2>
+
+      <p id="selectedFlight"></p>
+
+      <form id="bookingForm">
+
+        <div class="grid">
+
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              placeholder="Enter your full name"
+              minlength="2"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile Number</label>
+            <input
+              type="tel"
+              id="phone"
+              placeholder="Enter 10-digit number"
+              pattern="[0-9]{10}"
+              required
+            >
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button type="submit">Confirm Booking</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section class="card hidden" id="confirmation">
+      <h2>✅ Booking Confirmed!</h2>
+      <div id="confirmationDetails"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 SkyEase | Flight Booking Demo
+    <p>Sample flight information only. No real tickets are issued.</p>
+  </footer>
+
+  <script>
+
+    // GET ELEMENTS
+    const departure = document.getElementById("departure");
+    const returnDate = document.getElementById("returnDate");
+
+    const from = document.getElementById("from");
+    const to = document.getElementById("to");
+
+    const results = document.getElementById("results");
+    const booking = document.getElementById("booking");
+    const confirmation = document.getElementById("confirmation");
+
+    let selectedFlight = null;
+    let searchDetails = null;
+
+    // FORMAT DATE USING LOCAL TIME
+    function formatDate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+
+      return `${year}-${month}-${day}`;
+    }
+
+    const today = new Date();
+
+    departure.min = formatDate(today);
+
+    const tomorrow = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() + 1
+    );
+
+    departure.value = formatDate(tomorrow);
+
+    returnDate.min = departure.value;
+
+    const defaultReturn = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() + 4
+    );
+
+    returnDate.value = formatDate(defaultReturn);
+
+    // TRIP TYPE
+    document.querySelectorAll('input[name="trip"]').forEach(radio => {
+      radio.addEventListener("change", function() {
+
+        const isRoundTrip =
+          document.querySelector('input[name="trip"]:checked').value === "round";
+
+        document.getElementById("returnBox")
+          .classList.toggle("hidden", !isRoundTrip);
+
+      });
+    });
+
+    // UPDATE RETURN DATE
+    departure.addEventListener("change", function() {
+
+      returnDate.min = departure.value;
+
+      if (returnDate.value < departure.value) {
+        returnDate.value = departure.value;
+      }
+
+    });
+
+    // SWAP CITIES
+    function swapCities() {
+
+      const temp = from.value;
+
+      from.value = to.value;
+      to.value = temp;
+
+    }
+
+    // DISPLAY ERROR
+    function showMessage(text) {
+
+      const message = document.getElementById("message");
+
+      message.textContent = text;
+      message.className = "message";
+
+    }
+
+    // FORMAT PRICE
+    function formatPrice(price) {
+      return "₹" + price.toLocaleString("en-IN");
+    }
+
+    // SAMPLE FLIGHT DATA
+    const flights = [
+      {
+        airline: "IndiGo",
+        time: "06:30 AM",
+        duration: "2h 10m",
+        price: 4299
+      },
+      {
+        airline: "Air India",
+        time: "11:15 AM",
+        duration: "2h 25m",
+        price: 5199
+      },
+      {
+        airline: "Akasa Air",
+        time: "05:45 PM",
+        duration: "2h 15m",
+        price: 4699
+      }
+    ];
+
+    // SEARCH FLIGHTS
+    document.getElementById("searchForm")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const source = from.value;
+        const destination = to.value;
+        const travelDate = departure.value;
+
+        const passengers = Number(
+          document.getElementById("passengers").value
+        );
+
+        const cabin = document.getElementById("cabin").value;
+
+        const tripType =
+          document.querySelector('input[name="trip"]:checked').value;
+
+        const isRoundTrip = tripType === "round";
+
+        if (source === destination) {
+          showMessage("Departure and destination cannot be the same.");
+          return;
+        }
+
+        if (travelDate < formatDate(new Date())) {
+          showMessage("Please select a future departure date.");
+          return;
+        }
+
+        if (isRoundTrip && returnDate.value < travelDate) {
+          showMessage("Return date must be after departure date.");
+          return;
+        }
+
+        document.getElementById("message").textContent = "";
+        document.getElementById("message").className = "";
+
+        searchDetails = {
+          source,
+          destination,
+          travelDate,
+          passengers,
+          cabin,
+          isRoundTrip,
+          returnDate: returnDate.value
+        };
+
+        results.classList.remove("hidden");
+        booking.classList.add("hidden");
+        confirmation.classList.add("hidden");
+
+        document.getElementById("searchSummary").textContent =
+          `${source} → ${destination} | ${travelDate} | ${passengers} Passenger(s)`;
+
+        const flightList = document.getElementById("flightList");
+
+        flightList.innerHTML = "";
+
+        flights.forEach(flight => {
+
+          let price = flight.price;
+
+          if (cabin === "Business") {
+            price += 6000;
+          }
+
+          price *= passengers;
+
+          if (isRoundTrip) {
+            price *= 2;
+          }
+
+          const card = document.createElement("div");
+          card.className = "flight-card";
+
+          const info = document.createElement("div");
+
+          const airline = document.createElement("h3");
+          airline.textContent = "✈ " + flight.airline;
+
+          const route = document.createElement("p");
+          route.textContent = `${source} → ${destination}`;
+
+          const timing = document.createElement("p");
+          timing.textContent =
+            `${flight.time} | Duration: ${flight.duration}`;
+
+          info.append(airline, route, timing);
+
+          const priceElement = document.createElement("div");
+          priceElement.className = "price";
+          priceElement.textContent = formatPrice(price);
+
+          const selectButton = document.createElement("button");
+          selectButton.textContent = "Book Now";
+
+          selectButton.addEventListener("click", function() {
+
+            selectedFlight = {
+              ...flight,
+              totalPrice: price
+            };
+
+            document.getElementById("selectedFlight").textContent =
+              `${flight.airline} | ${source} → ${destination} | Total: ${formatPrice(price)}`;
+
+            booking.classList.remove("hidden");
+            confirmation.classList.add("hidden");
+
+            booking.scrollIntoView({
+              behavior: "smooth"
+            });
+
+          });
+
+          card.append(info, priceElement, selectButton);
+          flightList.appendChild(card);
+
+        });
+
+        results.scrollIntoView({
+          behavior: "smooth"
+        });
+
+      });
+
+    // CONFIRM BOOKING
+    document.getElementById("bookingForm")
+      .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!selectedFlight || !searchDetails) {
+          return;
+        }
+
+        const name = document.getElementById("fullName").value.trim();
+
+        if (name.length < 2) {
+          alert("Please enter your full name.");
+          return;
+        }
+
+        const bookingId =
+          "DEMO-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+        const details = document.getElementById("confirmationDetails");
+
+        details.replaceChildren();
+
+        const confirmationText = document.createElement("p");
+
+        confirmationText.textContent =
+          `Thank you, ${name}! Your demo booking is confirmed.`;
+
+        const bookingInfo = document.createElement("p");
+
+        bookingInfo.textContent =
+          `Booking ID: ${bookingId}
+           | Airline: ${selectedFlight.airline}
+           | Route: ${searchDetails.source} to ${searchDetails.destination}
+           | Date: ${searchDetails.travelDate}
+           | Total: ${formatPrice(selectedFlight.totalPrice)}`;
+
+        const note = document.createElement("p");
+
+        note.textContent =
+          "This is a demo booking. No actual reservation or payment has been made.";
+
+        details.append(confirmationText, bookingInfo, note);
+
+        booking.classList.add("hidden");
+        confirmation.classList.remove("hidden");
+
+        confirmation.scrollIntoView({
+          behavior: "smooth"
+        });
+
+      });
+
+  </script>
+
+</body>
+</html>
